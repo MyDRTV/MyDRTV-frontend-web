@@ -1,25 +1,51 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useLayoutEffect, useState } from "react";
 import {
   createMovie,
   type CreateMovieState,
 } from "@/features/create_movie/services/createmovie";
+import type { Genre } from "@/features/movies/types/movie";
 import Button from "@/components/Button";
 
 const inputClass =
   "w-full rounded-lg border border-gray-400 px-4 py-3 focus:border-gray-700 focus:outline-none";
 
-export default function CreateMovie() {
+// Next skjuler siden, når man går væk (cacheComponents), så felterne bliver husket.
+// En ny key får React til at starte formularen forfra.
+export default function CreateMovie({ genres }: { genres: Genre[] }) {
+  const [formKey, setFormKey] = useState(0);
+
+  // Oprydningen kører, når man forlader siden
+  useLayoutEffect(() => {
+    return () => setFormKey((key) => key + 1);
+  }, []);
+
+  return <CreateMovieForm key={formKey} genres={genres} />;
+}
+
+function CreateMovieForm({ genres }: { genres: Genre[] }) {
   const [state, formAction, isPending] = useActionState<
     CreateMovieState,
     FormData
   >(createMovie, {});
   // Viser plakaten til venstre, mens man skriver URL'en
   const [posterUrl, setPosterUrl] = useState("");
+  // Viser feltet til en ny genre, når "New genre" er valgt
+  const [isNewGenre, setIsNewGenre] = useState(false);
+
+  // React nulstiller felterne efter afsendelse, så vores state skal følge med
+  function handleReset() {
+    setPosterUrl("");
+    setIsNewGenre(false);
+  }
 
   return (
-    <form action={formAction} className="flex flex-row gap-12">
+    <form
+      action={formAction}
+      onReset={handleReset}
+      className="flex flex-row gap-12"
+    >
       {/*===================================================================
                           VENSTRE KOLONNE MED BILLEDE 
       ====================================================================*/}
@@ -64,14 +90,35 @@ export default function CreateMovie() {
             required
             className={inputClass}
           />
-          <input
-            type="text"
+          <select
             name="genre"
-            placeholder="Genre"
+            aria-label="Genre"
+            defaultValue=""
             required
             className={inputClass}
-          />
+            onChange={(e) => setIsNewGenre(e.target.value === "__new__")}
+          >
+            <option value="" disabled>
+              Genre
+            </option>
+            {genres.map((genre) => (
+              <option key={genre.genre_pk} value={genre.genre_name}>
+                {genre.genre_name}
+              </option>
+            ))}
+            <option value="__new__">New genre</option>
+          </select>
         </div>
+        {isNewGenre && (
+          <input
+            type="text"
+            name="new_genre"
+            placeholder="New genre"
+            required
+            maxLength={100}
+            className={inputClass}
+          />
+        )}
         <textarea
           name="description"
           placeholder="Description"

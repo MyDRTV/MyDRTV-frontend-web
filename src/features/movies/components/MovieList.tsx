@@ -56,7 +56,7 @@ export default async function MovieList({
           <li key={movie.movie_pk}>
             <Link
               href={`/movies/${movie.movie_pk}`}
-              className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-400"
+              className="flex flex-col overflow-hidden rounded-lg border border-gray-400"
             >
               <img src={movie.movie_poster_url} alt={movie.movie_title} />
               <div className="flex flex-col gap-1 p-3">
