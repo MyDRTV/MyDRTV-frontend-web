@@ -44,12 +44,12 @@ function CreateMovieForm({ genres }: { genres: Genre[] }) {
     <form
       action={formAction}
       onReset={handleReset}
-      className="flex flex-row gap-12"
+      className="flex flex-col gap-8 md:flex-row lg:gap-12"
     >
       {/*===================================================================
                           VENSTRE KOLONNE MED BILLEDE 
       ====================================================================*/}
-      <div className="flex w-100 shrink-0 flex-col gap-6">
+      <div className="flex w-full shrink-0 flex-col gap-6 md:w-72 lg:w-100">
         <input
           type="url"
           name="poster_url"
@@ -62,10 +62,10 @@ function CreateMovieForm({ genres }: { genres: Genre[] }) {
           <img
             src={posterUrl}
             alt="Poster preview"
-            className="w-100 rounded-lg border border-gray-400"
+            className="mx-auto w-full max-w-100 rounded-lg border border-gray-400"
           />
         ) : (
-          <div className="flex h-130 items-center justify-center rounded-lg border border-gray-400 bg-gray-100 opacity-60">
+          <div className="mx-auto flex aspect-2/3 w-full max-w-100 items-center justify-center rounded-lg border border-gray-400 bg-gray-100 opacity-60">
             Poster preview
           </div>
         )}
@@ -82,7 +82,7 @@ function CreateMovieForm({ genres }: { genres: Genre[] }) {
           required
           className={inputClass}
         />
-        <div className="flex flex-row gap-6">
+        <div className="flex flex-col gap-6 lg:flex-row">
           <input
             type="number"
             name="release_year"

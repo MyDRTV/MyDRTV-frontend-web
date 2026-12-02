@@ -18,14 +18,14 @@ export default async function MovieList({
     : movies;
 
   return (
-    <div className="flex flex-row gap-12">
+    <div className="flex flex-col gap-8 md:flex-row md:gap-12">
       {/*===================================================================
                           VENSTRE KOLONNE MED GENRE 
       ====================================================================*/}
-      <div className="w-200">
+      <div className="md:w-200">
         <h1>All movies</h1>
 
-        <ul className="flex flex-col gap-2 mt-8">
+        <ul className="flex flex-row flex-wrap gap-x-4 gap-y-2 mt-8 md:flex-col md:gap-2">
           <li>
             <Link
               href="/movies"
@@ -51,14 +51,18 @@ export default async function MovieList({
       {/*===================================================================
                             HØJRE KOLONNE MED FILM 
       ====================================================================*/}
-      <ul className="grid grid-cols-3 gap-8">
+      <ul className="grid auto-rows-fr grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {shownMovies.map((movie) => (
           <li key={movie.movie_pk}>
             <Link
               href={`/movies/${movie.movie_pk}`}
-              className="flex flex-col overflow-hidden rounded-lg border border-gray-400"
+              className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-400"
             >
-              <img src={movie.movie_poster_url} alt={movie.movie_title} />
+              <img
+                src={movie.movie_poster_url}
+                alt={movie.movie_title}
+                className="aspect-2/3 w-full object-cover"
+              />
               <div className="flex flex-col gap-1 p-3">
                 <p className="opacity-60">
                   {movie.genres.map((genre) => genre.genre_name).join(", ")}

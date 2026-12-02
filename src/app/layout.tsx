@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="da">
       <head></head>
-      <body className="px-50 pt-8">
+      <body className="px-6 pt-8 md:px-12 xl:px-50">
         {/* Header læser adressen (usePathname), så den ligger i Suspense (cacheComponents) for at de andre elementer kan vises først */}
         <Suspense>
           <Header />

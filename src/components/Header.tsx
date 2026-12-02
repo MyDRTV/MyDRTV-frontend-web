@@ -18,7 +18,7 @@ const Header = () => {
   return (
     <header>
       <nav className="flex justify-end pb-6 mb-10">
-        <ul className="flex gap-8 items-center">
+        <ul className="flex flex-wrap justify-end gap-x-8 gap-y-4 items-center">
           <li>
             <Link href="/" className={linkClass(pathname === "/")}>
               Home
@@ -30,11 +30,6 @@ const Header = () => {
               className={linkClass(pathname.startsWith("/movies"))}
             >
               Movies
-            </Link>
-          </li>
-          <li>
-            <Link href="/users" className={linkClass(pathname === "/users")}>
-              Profile
             </Link>
           </li>
           <li>

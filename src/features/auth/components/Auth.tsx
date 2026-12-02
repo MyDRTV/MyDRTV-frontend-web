@@ -15,7 +15,7 @@ export default function Auth() {
   );
 
   return (
-    <section className="mx-auto w-full max-w-md pt-20">
+    <section className="mx-auto w-full max-w-md pt-10 md:pt-20">
       <h1>Login</h1>
       <form action={formAction} className="mt-8 flex flex-col gap-4">
         <input
