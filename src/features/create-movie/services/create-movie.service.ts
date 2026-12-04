@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { apiFetch } from "@/lib/api";
-import { getGenres } from "@/features/movies/services/movieService";
+import { getGenres } from "@/features/movies/services/movie.service";
 
 export type CreateMovieState = { error?: string; success?: string };
 

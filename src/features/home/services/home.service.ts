@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { apiFetch } from "@/lib/api";
-import type { User } from "@/features/home/types/user";
+import type { User } from "@/features/home/types/user.types";
 
 // Henter den indloggede bruger. user_pk gemmes i en cookie ved login.
 export async function getCurrentUser(): Promise<User> {

@@ -3,8 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { API_URL } from "@/lib/api";
-
-export type LoginState = { error?: string };
+import type { LoginState } from "@/features/auth/types/auth.types";
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const response = await fetch(`${API_URL}/auth/login`, {

@@ -1,4 +1,4 @@
-import { getCurrentUser } from "@/features/home/services/home";
+import { getCurrentUser } from "@/features/home/services/home.service";
 
 // Forsiden: den indloggede admins oplysninger og hvad man kan på sitet.
 export default async function Home() {

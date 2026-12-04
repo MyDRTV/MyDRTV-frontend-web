@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { FiX } from "react-icons/fi";
 import Select, { components, type StylesConfig } from "react-select";
-import type {Genre, GenreOption, GenreOptionProps, GenreSelectProps,} from "@/features/create_movie/types/GenreTypes";
+import type {
+  Genre,
+  GenreOption,
+  GenreOptionProps,
+  GenreSelectProps,
+} from "@/features/create-movie/types/genre.types";
 
 function GenreSelectOption({onDeleteGenre,...props}: GenreOptionProps) {
   

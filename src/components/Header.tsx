@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { logout } from "@/features/auth/services/auth";
-import Button from "@/components/Button";
+import { logout } from "@/features/auth/services/auth.service";
+import Button from "@/components/buttons/Button";
 
 const Header = () => {
   const pathname = usePathname();

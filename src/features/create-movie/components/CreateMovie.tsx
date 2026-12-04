@@ -1,14 +1,18 @@
 "use client";
 
 import { useActionState, useLayoutEffect, useState } from "react";
-import {createMovie, deleteGenre, type CreateMovieState,} from "@/features/create_movie/services/createmovie";
+import {
+  createMovie,
+  deleteGenre,
+  type CreateMovieState,
+} from "@/features/create-movie/services/create-movie.service";
 import type {
   CreateMovieProps,
   Genre,
-} from "@/features/create_movie/types/GenreTypes";
-import Button from "@/components/Button";
-import DeleteGenreDialog from "@/features/create_movie/components/DeleteGenreDialog";
-import GenreSelect from "@/features/create_movie/components/GenreSelect";
+} from "@/features/create-movie/types/genre.types";
+import Button from "@/components/buttons/Button";
+import DeleteGenreDialog from "@/features/create-movie/components/DeleteGenreDialog";
+import GenreSelect from "@/features/create-movie/components/GenreSelect";
 
 const inputClass = "w-full rounded-lg border border-gray-400 px-4 py-3 focus:border-gray-700 focus:outline-none";
 

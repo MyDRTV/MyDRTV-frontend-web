@@ -1,8 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { login, type LoginState } from "@/features/auth/services/auth";
-import Button from "@/components/Button";
+import { login } from "@/features/auth/services/auth.service";
+import type { LoginState } from "@/features/auth/types/auth.types";
+import Button from "@/components/buttons/Button";
 
 // Samme feltstil som CreateMovie
 const inputClass =

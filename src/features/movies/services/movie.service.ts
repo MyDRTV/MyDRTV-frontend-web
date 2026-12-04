@@ -1,5 +1,5 @@
 import { apiFetch } from "@/lib/api";
-import type { Movie, Genre } from "@/features/movies/types/movie";
+import type { Movie, Genre } from "@/features/movies/types/movie.types";
 
 // ------------------ GET all movies ------------------//
 

@@ -1,7 +1,8 @@
 
 import Link from "next/link";
-import { getMovies, getGenres, filterMovieByGenre, searchMovieByTitle,} from "@/features/movies/services/movieService";
+import { getMovies, getGenres, filterMovieByGenre, searchMovieByTitle,} from "@/features/movies/services/movie.service";
 import MovieSearch from "@/features/movies/components/MovieSearch";
+import MovieCard from "@/features/movies/components/MovieCard";
 
 // Viser alle film, filtrerer efter genre eller søger efter titel
 export default async function MovieList({searchParams}: {searchParams: Promise<{ genre?: string; search?: string }>;}) {
@@ -54,23 +55,7 @@ export default async function MovieList({searchParams}: {searchParams: Promise<{
           <ul className="grid auto-rows-fr grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {movies.map((movie) => (
               <li key={movie.movie_pk}>
-                <article>
-                  <Link
-                    href={`/movies/${movie.movie_pk}`}
-                    className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-400"
-                  >
-                    <img
-                      src={movie.movie_poster_url}
-                      alt={movie.movie_title}
-                      className="aspect-2/3 w-full object-cover"
-                    />
-
-                    <div className="flex flex-col gap-1 p-3">
-                      <p className="opacity-60">{movie.genres.map((genre) => genre.genre_name).join(", ")}</p>
-                      <h2>{movie.movie_title}</h2>
-                    </div>
-                  </Link>
-                </article>
+                <MovieCard movie={movie} />
               </li>
             ))}
           </ul>

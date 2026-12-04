@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import CreateMovie from "@/features/create_movie/components/CreateMovie";
-import { getGenres } from "@/features/movies/services/movieService";
+import CreateMovie from "@/features/create-movie/components/CreateMovie";
+import { getGenres } from "@/features/movies/services/movie.service";
 
 export default function CreateMoviePage() {
   // Suspense skal ligge her på siden: den i layout.tsx dækker ikke klik mellem sider.

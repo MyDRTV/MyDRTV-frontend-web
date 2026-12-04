@@ -1,5 +1,5 @@
-import type { Genre as MovieGenre } from "@/features/movies/types/movie";
 import type { OptionProps } from "react-select";
+import type { Genre as MovieGenre } from "@/features/movies/types/movie.types";
 
 export type Genre = MovieGenre;
 
