@@ -1,5 +1,9 @@
 import { apiFetch } from "@/lib/api";
-import type { Movie, Genre } from "@/features/movies/types/movie.types";
+import type {
+  Genre,
+  Movie,
+  UpdateMovieInput,
+} from "@/features/movies/types/movie.types";
 
 // ------------------ GET all movies ------------------//
 
@@ -53,6 +57,27 @@ export async function searchMovieByTitle(title: string): Promise<Movie[]> {
 
   if (!response.ok) {
     throw new Error(`Kunne ikke søge film (status ${response.status})`);
+  }
+
+  return response.json();
+}
+
+// ------------------ PATCH movie by ID ------------------//
+
+export async function updateMovie(
+  id: string,
+  updatedMovie: UpdateMovieInput,
+): Promise<Movie> {
+  const response = await apiFetch(`/movies/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(updatedMovie),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Kunne ikke opdatere film (status ${response.status})`);
   }
 
   return response.json();

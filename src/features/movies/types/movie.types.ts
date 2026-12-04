@@ -11,3 +11,21 @@ export type Movie = {
   movie_poster_url: string;
   genres: Genre[];
 };
+
+export type UpdateMovieInput = {
+  title: string;
+  release_year: number;
+  description: string;
+  poster_url: string;
+  genre: string;
+};
+
+export type UpdateMovieState = {
+  error?: string;
+  success?: string;
+};
+
+export type EditMovieProps = {
+  movie: Movie;
+  genres: Genre[];
+};

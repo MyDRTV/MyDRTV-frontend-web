@@ -55,7 +55,7 @@ export default async function MovieList({searchParams}: {searchParams: Promise<{
           <ul className="grid auto-rows-fr grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {movies.map((movie) => (
               <li key={movie.movie_pk}>
-                <MovieCard movie={movie} />
+                <MovieCard movie={movie} genres={genres} />
               </li>
             ))}
           </ul>

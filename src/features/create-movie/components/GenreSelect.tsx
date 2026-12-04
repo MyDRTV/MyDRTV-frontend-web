@@ -10,7 +10,7 @@ import type {
   GenreSelectProps,
 } from "@/features/create-movie/types/genre.types";
 
-function GenreSelectOption({onDeleteGenre,...props}: GenreOptionProps) {
+function GenreSelectOption({ onDeleteGenre, ...props }: GenreOptionProps) {
   
   return (
 
@@ -19,7 +19,7 @@ function GenreSelectOption({onDeleteGenre,...props}: GenreOptionProps) {
       <div className="flex items-center justify-between gap-2">
         <span>{props.children}</span>
 
-        {props.data.genre && (
+        {props.data.genre && onDeleteGenre && (
 
           <button
             type="button"
@@ -89,10 +89,16 @@ const genreSelectStyles: StylesConfig<GenreOption, false> = {
 };
 
 // --------------------- genre select component --------------------- //
-export default function GenreSelect({genres, value, onChange, onDeleteGenre,}: GenreSelectProps) {
+export default function GenreSelect({
+  genres,
+  value,
+  onChange,
+  onDeleteGenre,
+  includeNewGenre = true,
+}: GenreSelectProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const options: GenreOption[] = [
-    { value: "__new__", label: "New genre" },
+    ...(includeNewGenre ? [{ value: "__new__", label: "New genre" }] : []),
     ...genres.map((genre) => ({
       value: genre.genre_name,
       label: genre.genre_name,
@@ -103,7 +109,7 @@ export default function GenreSelect({genres, value, onChange, onDeleteGenre,}: G
   // Håndterer sletning af genre ved at lukke menuen og kalde onDeleteGenre callback
   function requestDelete(genre: Genre) {
     setIsMenuOpen(false);
-    onDeleteGenre(genre);
+    onDeleteGenre?.(genre);
   }
 
   return (
@@ -117,7 +123,10 @@ export default function GenreSelect({genres, value, onChange, onDeleteGenre,}: G
       onChange={(option) => onChange(option?.value ?? "")}
       components={{
         Option: (props) => (
-          <GenreSelectOption {...props} onDeleteGenre={requestDelete} />
+          <GenreSelectOption
+            {...props}
+            onDeleteGenre={onDeleteGenre ? requestDelete : undefined}
+          />
         ),
       }}
       styles={genreSelectStyles}

@@ -11,11 +11,12 @@ export type GenreSelectProps = {
   genres: Genre[];
   value: string;
   onChange: (genreName: string) => void;
-  onDeleteGenre: (genre: Genre) => void;
+  onDeleteGenre?: (genre: Genre) => void;
+  includeNewGenre?: boolean;
 };
 
 export type GenreOptionProps = OptionProps<GenreOption, false> & {
-  onDeleteGenre: (genre: Genre) => void;
+  onDeleteGenre?: (genre: Genre) => void;
 };
 
 export type GenreOption = {
