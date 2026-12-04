@@ -33,6 +33,8 @@ export async function filterMovieByGenre(genreName: string): Promise<Movie[]> {
     `/movies/filter-by-genre/${encodeURIComponent(genreName)}`
   );
 
+  if (response.status === 404) return [];
+
   if (!response.ok) {
     throw new Error(`Kunne ikke filtrere film (status ${response.status})`);
   }

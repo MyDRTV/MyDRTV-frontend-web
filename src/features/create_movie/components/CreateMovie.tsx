@@ -1,19 +1,20 @@
 "use client";
 
 import { useActionState, useLayoutEffect, useState } from "react";
-import {
-  createMovie,
-  type CreateMovieState,
-} from "@/features/create_movie/services/createmovie";
-import type { Genre } from "@/features/movies/types/movie";
+import {createMovie, deleteGenre, type CreateMovieState,} from "@/features/create_movie/services/createmovie";
+import type {
+  CreateMovieProps,
+  Genre,
+} from "@/features/create_movie/types/GenreTypes";
 import Button from "@/components/Button";
+import DeleteGenreDialog from "@/features/create_movie/components/DeleteGenreDialog";
+import GenreSelect from "@/features/create_movie/components/GenreSelect";
 
-const inputClass =
-  "w-full rounded-lg border border-gray-400 px-4 py-3 focus:border-gray-700 focus:outline-none";
+const inputClass = "w-full rounded-lg border border-gray-400 px-4 py-3 focus:border-gray-700 focus:outline-none";
 
 // Next skjuler siden, når man går væk (cacheComponents), så felterne bliver husket.
 // En ny key får React til at starte formularen forfra.
-export default function CreateMovie({ genres }: { genres: Genre[] }) {
+export default function CreateMovie({ genres }: CreateMovieProps) {
   const [formKey, setFormKey] = useState(0);
 
   // Oprydningen kører, når man forlader siden
@@ -24,28 +25,57 @@ export default function CreateMovie({ genres }: { genres: Genre[] }) {
   return <CreateMovieForm key={formKey} genres={genres} />;
 }
 
-function CreateMovieForm({ genres }: { genres: Genre[] }) {
-  const [state, formAction, isPending] = useActionState<
-    CreateMovieState,
-    FormData
-  >(createMovie, {});
+function CreateMovieForm({ genres }: CreateMovieProps) {
+  const [state, formAction, isPending] = useActionState< CreateMovieState, FormData>(createMovie, {});
+
   // Viser plakaten til venstre, mens man skriver URL'en
   const [posterUrl, setPosterUrl] = useState("");
+
   // Viser feltet til en ny genre, når "New genre" er valgt
   const [isNewGenre, setIsNewGenre] = useState(false);
+  const [selectedGenre, setSelectedGenre] = useState("");
+  const [genreToDelete, setGenreToDelete] = useState<Genre | null>(null);
+  const [deletePending, setDeletePending] = useState(false);
+  const [deleteError, setDeleteError] = useState<string>();
 
   // React nulstiller felterne efter afsendelse, så vores state skal følge med
   function handleReset() {
     setPosterUrl("");
     setIsNewGenre(false);
+    setSelectedGenre("");
+  }
+
+  function requestGenreDelete(genre: Genre) {
+    setDeleteError(undefined);
+    setGenreToDelete(genre);
+  }
+
+  async function handleDeleteGenre() {
+    if (!genreToDelete) return;
+
+    setDeletePending(true);
+    setDeleteError(undefined);
+    try {
+      await deleteGenre(genreToDelete.genre_pk);
+      if (selectedGenre === genreToDelete.genre_name) {
+        setSelectedGenre("");
+        setIsNewGenre(false);
+      }
+      setGenreToDelete(null);
+    } catch (error) {
+      setDeleteError(
+        error instanceof Error ? error.message : "Couldn't delete genre",
+      );
+    } finally {
+      setDeletePending(false);
+    }
   }
 
   return (
     <form
       action={formAction}
       onReset={handleReset}
-      className="flex flex-col gap-8 md:flex-row lg:gap-12"
-    >
+      className="flex flex-col gap-8 md:flex-row lg:gap-12">
       {/*===================================================================
                           VENSTRE KOLONNE MED BILLEDE 
       ====================================================================*/}
@@ -56,8 +86,7 @@ function CreateMovieForm({ genres }: { genres: Genre[] }) {
           placeholder="Poster URL"
           required
           className={inputClass}
-          onChange={(e) => setPosterUrl(e.target.value)}
-        />
+          onChange={(e) => setPosterUrl(e.target.value)}/>
         {posterUrl ? (
           <img
             src={posterUrl}
@@ -88,26 +117,17 @@ function CreateMovieForm({ genres }: { genres: Genre[] }) {
             name="release_year"
             placeholder="Release year"
             required
-            className={inputClass}
+            className={`${inputClass} lg:w-40 lg:flex-none`}
           />
-          <select
-            name="genre"
-            aria-label="Genre"
-            defaultValue=""
-            required
-            className={inputClass}
-            onChange={(e) => setIsNewGenre(e.target.value === "__new__")}
-          >
-            <option value="" disabled>
-              Genre
-            </option>
-            {genres.map((genre) => (
-              <option key={genre.genre_pk} value={genre.genre_name}>
-                {genre.genre_name}
-              </option>
-            ))}
-            <option value="__new__">New genre</option>
-          </select>
+          <GenreSelect
+            genres={genres}
+            value={selectedGenre}
+            onChange={(value) => {
+              setSelectedGenre(value);
+              setIsNewGenre(value === "__new__");
+            }}
+            onDeleteGenre={requestGenreDelete}
+          />
         </div>
         {isNewGenre && (
           <input
@@ -147,6 +167,17 @@ function CreateMovieForm({ genres }: { genres: Genre[] }) {
           </Button>
         </div>
       </div>
+      {genreToDelete && (
+        <DeleteGenreDialog
+          genreName={genreToDelete.genre_name}
+          isPending={deletePending}
+          error={deleteError}
+          onConfirm={handleDeleteGenre}
+          onCancel={() => {
+            if (!deletePending) setGenreToDelete(null);
+          }}
+        />
+      )}
     </form>
   );
 }

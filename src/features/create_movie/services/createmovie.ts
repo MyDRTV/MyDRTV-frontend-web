@@ -6,11 +6,12 @@ import { getGenres } from "@/features/movies/services/movieService";
 
 export type CreateMovieState = { error?: string; success?: string };
 
-export async function createMovie(
-  _prev: CreateMovieState,
-  formData: FormData,
-): Promise<CreateMovieState> {
+export async function createMovie(_prev: CreateMovieState, formData: FormData,): Promise<CreateMovieState> {
+
   let genre = formData.get("genre");
+
+
+  // ------------------ POST new genre ------------------//
 
   // Feltet new_genre findes kun, når "New genre" er valgt
   const newGenre = formData.get("new_genre");
@@ -20,9 +21,8 @@ export async function createMovie(
 
     // Findes genren allerede, bruges den, så den ikke bliver oprettet to gange
     const genres = await getGenres();
-    const existing = genres.find(
-      (g) => g.genre_name.toLowerCase() === name.toLowerCase(),
-    );
+
+    const existing = genres.find((g) => g.genre_name.toLowerCase() === name.toLowerCase(),);
 
     if (!existing) {
       const genreResponse = await apiFetch("/genres", {
@@ -40,6 +40,7 @@ export async function createMovie(
     genre = existing?.genre_name ?? name;
   }
 
+  // ------------------ POST movie ------------------//
   const response = await apiFetch("/movies", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -57,4 +58,17 @@ export async function createMovie(
   }
 
   return { success: "Movie created successfully" };
+}
+
+// ------------------ DELETE genre ------------------//
+ export const deleteGenre = async (genreId: string): Promise<void> => {
+  const response = await apiFetch(`/genres/${encodeURIComponent(genreId)}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Couldn't delete genre (status ${response.status})`);
+  }
+
+  refresh();
 }
