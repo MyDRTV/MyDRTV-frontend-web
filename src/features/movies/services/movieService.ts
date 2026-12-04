@@ -1,11 +1,15 @@
 import { apiFetch } from "@/lib/api";
 import type { Movie, Genre } from "@/features/movies/types/movie";
 
+// ------------------ GET all movies ------------------//
+
 export async function getMovies(): Promise<Movie[]> {
   const response = await apiFetch("/movies");
   if (!response.ok) throw new Error(`Kunne ikke hente film (status ${response.status})`);
   return response.json();
 }
+
+// ------------------ GET movie by ID ------------------//
 
 // Giver undefined, hvis filmen ikke findes.
 export async function getMovie(id: string): Promise<Movie | undefined> {
@@ -14,8 +18,38 @@ export async function getMovie(id: string): Promise<Movie | undefined> {
   return response.json();
 }
 
+// ------------------ GET all genres ------------------//
+
 export async function getGenres(): Promise<Genre[]> {
   const response = await apiFetch("/genres");
   if (!response.ok) throw new Error(`Kunne ikke hente genrer (status ${response.status})`);
+  return response.json();
+}
+
+// ------------------ FILTER movie by genre ------------------//
+
+export async function filterMovieByGenre(genreName: string): Promise<Movie[]> {
+  const response = await apiFetch(
+    `/movies/filter-by-genre/${encodeURIComponent(genreName)}`
+  );
+
+  if (!response.ok) {
+    throw new Error(`Kunne ikke filtrere film (status ${response.status})`);
+  }
+
+  return response.json();
+}
+
+// ------------------ SEARCH movie by title ------------------//
+
+export async function searchMovieByTitle(title: string): Promise<Movie[]> {
+  const response = await apiFetch(
+    `/movies/search-by-title/${encodeURIComponent(title)}`
+  );
+
+  if (!response.ok) {
+    throw new Error(`Kunne ikke søge film (status ${response.status})`);
+  }
+
   return response.json();
 }
