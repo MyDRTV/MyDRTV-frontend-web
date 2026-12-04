@@ -47,6 +47,8 @@ export async function searchMovieByTitle(title: string): Promise<Movie[]> {
     `/movies/search-by-title/${encodeURIComponent(title)}`
   );
 
+  if (response.status === 404) return [];
+
   if (!response.ok) {
     throw new Error(`Kunne ikke søge film (status ${response.status})`);
   }

@@ -1,11 +1,8 @@
 import { getMovie } from "@/features/movies/services/movieService";
 
 // Viser én film.
-export default async function MovieSingle({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function MovieSingle({ params,}: { params: Promise<{ id: string }>;}) {
+  
   const { id } = await params;
   const movie = await getMovie(id);
 
