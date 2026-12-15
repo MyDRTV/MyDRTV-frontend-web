@@ -82,3 +82,15 @@ export async function updateMovie(
 
   return response.json();
 }
+
+// ------------------ DELETE movie by ID ------------------//
+
+export async function deleteMovie(id: string): Promise<void> {
+  const response = await apiFetch(`/movies/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Kunne ikke slette film (status ${response.status})`);
+  }
+}

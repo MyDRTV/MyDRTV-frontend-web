@@ -1,7 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { updateMovie } from "@/features/movies/services/movie.service";
+import { deleteMovie, updateMovie } from "@/features/movies/services/movie.service";
 import type { UpdateMovieInput, UpdateMovieState} from "@/features/movies/types/movie.types";
 
 export async function updateMovieAction(movieId: string, _previousState: UpdateMovieState, formData: FormData,): Promise<UpdateMovieState> {
@@ -40,4 +40,18 @@ export async function updateMovieAction(movieId: string, _previousState: UpdateM
 
   refresh();
   return { success: "Movie updated successfully." };
+}
+
+export async function deleteMovieAction(movieId: string): Promise<UpdateMovieState> {
+  try {
+    await deleteMovie(movieId);
+  } catch (error) {
+    return {
+      error:
+        error instanceof Error ? error.message : "Couldn't delete the movie.",
+    };
+  }
+
+  refresh();
+  return { success: "Movie deleted successfully." };
 }
