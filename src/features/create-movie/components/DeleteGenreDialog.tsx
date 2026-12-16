@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { DeleteGenreDialogProps } from "@/features/create-movie/types/genre.types";
+import type { DeleteGenreDialogProps } from "@/features/create-movie/types/create-movie.types";
 
 export default function DeleteGenreDialog({ genreName, isPending, error, onConfirm, onCancel,}: DeleteGenreDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);

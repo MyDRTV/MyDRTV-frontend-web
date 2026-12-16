@@ -2,8 +2,8 @@
 
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { FiX } from "react-icons/fi";
+import GenreSelect from "@/components/GenreSelect";
 import { deleteMovieAction, updateMovieAction } from "@/features/movies/services/movie.actions";
-import GenreSelect from "@/features/create-movie/components/GenreSelect";
 import type { EditMovieProps, UpdateMovieState } from "@/features/movies/types/movie.types";
 
 const fieldClass ="w-full rounded-lg border border-gray-400 px-4 py-3 focus:border-gray-700 focus:outline-none";

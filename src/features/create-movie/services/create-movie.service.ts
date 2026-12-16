@@ -2,9 +2,8 @@
 
 import { refresh } from "next/cache";
 import { apiFetch } from "@/lib/api";
+import type { CreateMovieState } from "@/features/create-movie/types/create-movie.types";
 import { getGenres } from "@/features/movies/services/movie.service";
-
-export type CreateMovieState = { error?: string; success?: string };
 
 export async function createMovie(_prev: CreateMovieState, formData: FormData,): Promise<CreateMovieState> {
 

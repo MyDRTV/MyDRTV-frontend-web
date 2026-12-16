@@ -1,11 +1,5 @@
 import type { OptionProps } from "react-select";
-import type { Genre as MovieGenre } from "@/features/movies/types/movie.types";
-
-export type Genre = MovieGenre;
-
-export type CreateMovieProps = {
-  genres: Genre[];
-};
+import type { Genre } from "@/features/movies/types/movie.types";
 
 export type GenreSelectProps = {
   genres: Genre[];
@@ -23,12 +17,4 @@ export type GenreOption = {
   value: string;
   label: string;
   genre?: Genre;
-};
-
-export type DeleteGenreDialogProps = {
-  genreName: string;
-  isPending: boolean;
-  error?: string;
-  onConfirm: () => void;
-  onCancel: () => void;
 };
