@@ -6,7 +6,7 @@ export default async function MovieDetails({ params,}: { params: Promise<{ id: s
   const { id } = await params;
   const movie = await getMovie(id);
 
-  if (!movie) return <p>Filmen findes ikke</p>;
+  if (!movie) return <p>Movie not found.</p>;
 
   return (
     <article className="flex flex-col gap-8 md:flex-row md:gap-12">

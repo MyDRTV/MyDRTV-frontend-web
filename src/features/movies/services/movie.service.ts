@@ -77,7 +77,7 @@ export async function updateMovie(
   });
 
   if (!response.ok) {
-    throw new Error(`Kunne ikke opdatere film (status ${response.status})`);
+    throw new Error(`Couldn't update the movie (status ${response.status})`);
   }
 
   return response.json();
@@ -91,6 +91,6 @@ export async function deleteMovie(id: string): Promise<void> {
   });
 
   if (!response.ok) {
-    throw new Error(`Kunne ikke slette film (status ${response.status})`);
+    throw new Error(`Couldn't delete the movie (status ${response.status})`);
   }
 }

@@ -15,13 +15,13 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     }),
   });
 
-  if (response.status === 401) return { error: "Forkert email eller adgangskode" };
-  if (!response.ok) return { error: `Serveren svarer ikke (status ${response.status})` };
+  if (response.status === 401) return { error: "Incorrect email or password." };
+  if (!response.ok) return { error: `Couldn't log in (status ${response.status}).` };
 
   const data = await response.json();
 
   // Kun admins må logge ind på websitet
-  if (data.user_role !== "admin") return { error: "Kun administratorer har adgang" };
+  if (data.user_role !== "admin") return { error: "Only administrators can log in." };
 
   // httpOnly: browserens JavaScript kan ikke læse tokenet
   const cookieStore = await cookies();

@@ -60,7 +60,7 @@ export default async function MovieList({searchParams}: {searchParams: Promise<{
             ))}
           </ul>
         ) : (
-          <p className="flex min-h-64 w-full items-center justify-center text-center opacity-60"> Ingen film fundet </p>
+          <p className="flex min-h-64 w-full items-center justify-center text-center opacity-60">No movies found.</p>
         )}
       </div>
     </section>
