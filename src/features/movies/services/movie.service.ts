@@ -2,6 +2,7 @@ import { apiFetch } from "@/lib/api";
 import type {
   Genre,
   Movie,
+  PaginatedMovies,
   UpdateMovieInput,
 } from "@/features/movies/types/movie.types";
 
@@ -10,7 +11,10 @@ import type {
 export async function getMovies(): Promise<Movie[]> {
   const response = await apiFetch("/movies");
   if (!response.ok) throw new Error(`Kunne ikke hente film (status ${response.status})`);
-  return response.json();
+
+  // Backend sender filmene i sider: selve filmene ligger i data.
+  const result: PaginatedMovies = await response.json();
+  return result.data;
 }
 
 // ------------------ GET movie by ID ------------------//
@@ -43,7 +47,8 @@ export async function filterMovieByGenre(genreName: string): Promise<Movie[]> {
     throw new Error(`Kunne ikke filtrere film (status ${response.status})`);
   }
 
-  return response.json();
+  const result: PaginatedMovies = await response.json();
+  return result.data;
 }
 
 // ------------------ SEARCH movie by title ------------------//

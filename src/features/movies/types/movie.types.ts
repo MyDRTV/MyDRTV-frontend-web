@@ -10,6 +10,18 @@ export type Movie = {
   movie_description: string;
   movie_poster_url: string;
   genres: Genre[];
+
+  // Gennemsnitlig rating fra backend. Null betyder, at filmen endnu ikke har ratings.
+  averageRating?: number | null;
+};
+
+// Svar fra backend, når film sendes i sider.
+export type PaginatedMovies = {
+  data: Movie[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 };
 
 export type UpdateMovieInput = {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaStar } from "react-icons/fa";
 import EditMovie from "@/features/movies/components/EditMovie";
 import type { Genre, Movie } from "@/features/movies/types/movie.types";
 
@@ -26,6 +27,18 @@ export default function MovieCard({
           <p className="opacity-60">{movie.genres.map((genre) => genre.genre_name).join(", ")}</p>
 
           <h2>{movie.movie_title}</h2>
+
+          {/* Average rating. Vises ikke, hvis backend ikke har sendt en rating med. */}
+          {movie.averageRating !== undefined &&
+            (movie.averageRating !== null ? (
+              <p className="flex items-center gap-1">
+                <FaStar aria-hidden="true" className="text-[#F5B544]" />
+                <span className="sr-only">Average rating:</span>
+                {movie.averageRating.toFixed(1)}
+              </p>
+            ) : (
+              <p className="opacity-60">No rating</p>
+            ))}
 
         </div>
       </Link>
