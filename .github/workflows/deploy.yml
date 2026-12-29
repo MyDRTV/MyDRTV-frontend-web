@@ -63,7 +63,8 @@ jobs:
           E2E_API_URL: http://127.0.0.1:3000
         run: |
           cd "$RUNNER_TEMP/MyDRTV-backend"
-          export NODE_ENV=production PORT=3000
+          # The isolated e2e suite shares one IP; the backend test covers the production limit.
+          export NODE_ENV=production PORT=3000 AUTH_LOGIN_RATE_LIMIT=100
           node dist/main.js > "$RUNNER_TEMP/backend.log" 2>&1 &
           backend_pid=$!
           trap 'kill "$backend_pid" 2>/dev/null || true; wait "$backend_pid" 2>/dev/null || true' EXIT
