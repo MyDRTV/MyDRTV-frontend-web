@@ -6,32 +6,17 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FiSearch, FiX } from "react-icons/fi";
 
 export default function MovieSearch({ initialQuery }: { initialQuery: string }) {
-
-  // client-side state for søgefeltet, som opdateres, når brugeren skriver i feltet.
-  // det sker da router.replace() ikke opdaterer komponenten, når query string ændres.
-  // i stedet kan den opdateres via useEffect, som lytter til urlQuery (som opdateres, når brugeren navigerer med browserens frem/tilbage knapper).
-  // timeoutRef bruges til at delaye søgningen, så den kun sker, når brugeren har stoppet med at skrive i 300ms.
-  // timeoutRef bruges også til at rydde timeout, når komponenten unmountes, så der ikke sker en navigation, når komponenten ikke længere er mounted.
-  // Next.Js genindlæser filmoversigten og severen æaver fetch-requesten.
-  // på den måde undgår vi at sende et fetch-request for hver tast, brugeren trykker på, men gør søgningen hurtigere og mere brugervenlig.
-
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const urlQuery = searchParams.get("search") ?? "";
+  const urlQuery = searchParams.get("search") ?? initialQuery;
+
+  return <MovieSearchInput key={urlQuery} initialQuery={urlQuery} />;
+}
+
+function MovieSearchInput({ initialQuery }: { initialQuery: string }) {
+  const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // urlQuery opdateres, når brugeren navigerer med browserens frem/tilbage knapper.
-  // Vi skal derfor opdatere query state, når urlQuery ændres.
-  useEffect(() => {
-    setQuery(urlQuery);
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-  }, [urlQuery]);
-
-  // Rydder timeout, når komponenten unmountes
   useEffect(() => () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);},
     [],

@@ -30,7 +30,7 @@ export default function DeleteGenreDialog({ genreName, isPending, error, onConfi
 
       <h2 id="delete-genre-title" className="mb-3">Delete genre?</h2>
 
-      <p className="mb-6"> Are you sure you want to delete "{genreName}"? </p>
+      <p className="mb-6"> Are you sure you want to delete &quot;{genreName}&quot;? </p>
 
       {error && (
         <p role="alert" className="mb-4 text-red-700">
