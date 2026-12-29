@@ -54,6 +54,7 @@ jobs:
         working-directory: MyDRTV-backend
       - name: Move backend checkout outside the frontend project
         run: mv MyDRTV-backend "$RUNNER_TEMP/MyDRTV-backend"
+      - run: npm run lint
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - name: Run web e2e against the CI PostgreSQL-backed API
