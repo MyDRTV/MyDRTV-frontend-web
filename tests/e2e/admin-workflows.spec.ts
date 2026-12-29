@@ -1,6 +1,9 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
-const apiURL = process.env.API_URL ?? "http://127.0.0.1:3000";
+const apiURL =
+  process.env.E2E_API_URL ??
+  process.env.API_URL ??
+  "http://127.0.0.1:3001";
 const adminEmail = process.env.E2E_ADMIN_EMAIL;
 const adminPassword = process.env.E2E_ADMIN_PASSWORD;
 

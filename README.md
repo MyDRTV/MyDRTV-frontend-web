@@ -200,7 +200,7 @@ Rollen står i kolonnen `user_role`.
 
    | Repo | Tjek |
    |---|---|
-   | Backend | `npm run lint`, `npm test`, `npm run test:e2e` (mod din lokale database), `npm run build` |
+   | Backend | `npm run lint`, `npm test`, `npm run test:e2e` (lokal Docker-database), `npm run build` |
    | Web | `npm test`, `npm run test:e2e`, `npm run build` |
    | App | `npx expo lint`, `npx tsc --noEmit`. Installér pakker med `npx expo install <pakke>` |
 
@@ -221,10 +221,10 @@ docker compose -p mydrtv-dev --env-file .env.development.local \
 cd ../MyDRTV-frontend-web
 npx playwright install chromium
 E2E_ADMIN_EMAIL=din-admin@mail.dk E2E_ADMIN_PASSWORD='din-adgangskode' \
-  API_URL=http://127.0.0.1:3000 npm run test:e2e
+  E2E_API_URL=http://127.0.0.1:3001 npm run test:e2e
 ```
 
-Brug credentials for en admin i Docker-databasen; opret/promovér en lokal testbruger efter backendens vejledning, hvis seed-kontoen ikke kan logge ind. Sæt `API_URL`, hvis backendens lokale port ikke er `3000`. Testen gennemfører login, profilvisning, filmsøgning/-filtrering/-detaljer, oprettelse af genre og film, redigering og sletning samt logout. Den bruger unikke testnavne og fjerner oprettede film og genrer bagefter. Brug kun en lokal testdatabase med seed-data; e2e-testen foretager reelle databaseændringer.
+Brug credentials for en admin i Docker-databasen. Sæt `E2E_API_URL` til backendens offentliggjorte lokale port (`APP_PORT`), hvis den ikke er `3001`. Testen gennemfører login, profilvisning, filmsøgning/-filtrering/-detaljer, oprettelse af genre og film, redigering og sletning samt logout. Den bruger unikke testnavne og fjerner oprettede film og genrer bagefter. Brug kun den lokale Docker-database; e2e-testen foretager reelle databaseændringer.
 
 Backendens `npm run test:e2e` i sit eget repo tester alle API-endpoints direkte mod PostgreSQL. Websitets e2e-test dækker i stedet de workflows, der bruger disse endpoints fra browseren.
 
