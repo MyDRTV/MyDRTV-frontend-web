@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { login, logout } from "./auth.service";
 
-vi.mock("next/headers", () => ({ cookies: vi.fn() }));
+vi.mock("next/headers", () => ({ cookies: vi.fn(), headers: vi.fn() }));
 vi.mock("next/navigation", () => ({
   redirect: vi.fn((path: string) => {
     throw new Error(`redirect:${path}`);
@@ -11,6 +11,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 const cookiesMock = vi.mocked(cookies);
+const headersMock = vi.mocked(headers);
 const redirectMock = vi.mocked(redirect);
 const cookieStore = { set: vi.fn(), delete: vi.fn() };
 const form = () => {
@@ -24,6 +25,7 @@ describe("authentication actions", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     cookiesMock.mockResolvedValue(cookieStore as never);
+    headersMock.mockResolvedValue(new Headers({ "x-real-ip": "198.51.100.7" }) as never);
   });
 
   it("reports invalid credentials and backend failures", async () => {
@@ -63,10 +65,23 @@ describe("authentication actions", () => {
     await expect(login({}, form())).rejects.toThrow("redirect:/");
     expect(cookieStore.set).toHaveBeenNthCalledWith(1, "access_token", "admin-token", {
       httpOnly: true,
+      sameSite: "lax",
+      path: "/",
     });
     expect(cookieStore.set).toHaveBeenNthCalledWith(2, "user_pk", "user-1", {
       httpOnly: true,
+      sameSite: "lax",
+      path: "/",
     });
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        headers: {
+          "Content-Type": "application/json",
+          "X-Forwarded-For": "198.51.100.7",
+        },
+      }),
+    );
     expect(redirectMock).toHaveBeenCalledWith("/");
     vi.unstubAllGlobals();
   });
